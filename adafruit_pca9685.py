@@ -157,7 +157,8 @@ class PCA9685:
 
     def reset(self) -> None:
         """Reset the chip."""
-        self.mode1_reg = 0x00  # Mode1
+        # Mode1: normal mode with register auto-increment on, which pwm_regs needs
+        self.mode1_reg = 0x20
 
     @property
     def frequency(self) -> float:
